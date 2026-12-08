@@ -215,34 +215,39 @@ observer.observe(message);
 Relationship Timer
 ===========================*/
 
-const timer=document.getElementById("timeTogether");
+const timer = document.getElementById("timeTogether");
 
 function updateTimer(){
 
-    const startDate=new Date("December 10, 2021 00:00:00");
+    // Relationship started on December 10, 2020
+    const startDate = new Date(2020, 11, 10, 0, 0, 0);
+    const now = new Date();
 
-    const now=new Date();
+    // Total difference
+    const diff = now - startDate;
 
-    const diff=now-startDate;
+    const totalDays = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const totalHours = Math.floor(diff / (1000 * 60 * 60));
+    const totalMinutes = Math.floor(diff / (1000 * 60));
 
-    const days=Math.floor(diff/(1000*60*60*24));
+    // Calculate completed years correctly
+    let years = now.getFullYear() - startDate.getFullYear();
 
-    const years=Math.floor(days/365);
+    const anniversaryThisYear = new Date(
+        now.getFullYear(),
+        startDate.getMonth(),
+        startDate.getDate()
+    );
 
-    const hours=Math.floor(diff/(1000*60*60));
+    if(now < anniversaryThisYear){
+        years--;
+    }
 
-    const minutes=Math.floor(diff/(1000*60));
-
-    timer.innerHTML=
-
-    `
-    <h2>${years} Years</h2>
-
-    <h3>${days} Days</h3>
-
-    <h3>${hours} Hours</h3>
-
-    <h3>${minutes} Minutes</h3>
+    timer.innerHTML = `
+        <h2>${years} Years</h2>
+        <h3>${totalDays} Days</h3>
+        <h3>${totalHours} Hours</h3>
+        <h3>${totalMinutes} Minutes</h3>
     `;
 
 }
