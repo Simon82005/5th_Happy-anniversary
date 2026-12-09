@@ -1,588 +1,735 @@
 /*==================================================
-        Simon ❤️ Nabina
-        Happy 6th Anniversary
+        Simon ❤️ Nabina — Happy 6th Anniversary
 ==================================================*/
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-html{
-    scroll-behavior:smooth;
+html {
+    scroll-behavior: smooth;
 }
 
-body{
-    font-family:'Poppins',sans-serif;
-    background:#050816;
-    color:#fff;
-    overflow-x:hidden;
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #050816;
+    color: #fff;
+    overflow-x: hidden;
 }
 
-/*==========================
-Background
-==========================*/
-
-body::before{
-    content:"";
-    position:fixed;
-    inset:0;
-    background:
-    radial-gradient(circle at top,#283d73,#050816 70%);
-    z-index:-5;
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at top, #283d73, #050816 70%);
+    z-index: -5;
 }
 
 /*==========================
-Stars
+Floating Music Button
 ==========================*/
 
-#stars{
-    position:fixed;
-    width:100%;
-    height:100%;
-    inset:0;
-    z-index:-4;
+#musicToggle {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 9000;
+    padding: 10px 20px;
+    font-size: 14px;
+    border-radius: 50px;
+    border: 1px solid rgba(255, 213, 77, 0.5);
+    background: rgba(10, 15, 35, 0.7);
+    backdrop-filter: blur(12px);
+    color: #ffd54d;
+    cursor: pointer;
+    margin-top: 0;
+    transition: 0.3s;
+}
+
+#musicToggle:hover {
+    background: rgba(255, 213, 77, 0.2);
+    transform: scale(1.05);
+}
+
+/*==========================
+Stars, Moon & Shooting Stars
+==========================*/
+
+#stars {
+    position: fixed;
+    inset: 0;
+    z-index: -4;
 }
 
 #stars::before,
-#stars::after{
-    content:"";
-    position:absolute;
-    width:100%;
-    height:100%;
+#stars::after {
+    content: "";
+    position: absolute;
+    inset: 0;
     background-image:
-    radial-gradient(white 1px,transparent 1px),
-    radial-gradient(white 1px,transparent 1px),
-    radial-gradient(white 2px,transparent 2px);
-
-    background-size:
-    140px 140px,
-    220px 220px,
-    320px 320px;
-
-    animation:twinkle 7s infinite alternate;
-    opacity:.7;
+        radial-gradient(white 1px, transparent 1px),
+        radial-gradient(white 1px, transparent 1px),
+        radial-gradient(white 2px, transparent 2px);
+    background-size: 140px 140px, 220px 220px, 320px 320px;
+    animation: twinkle 7s infinite alternate;
+    opacity: 0.7;
 }
 
-@keyframes twinkle{
-
-0%{
-opacity:.25;
+@keyframes twinkle {
+    0% { opacity: 0.25; }
+    50% { opacity: 1; }
+    100% { opacity: 0.35; }
 }
 
-50%{
-opacity:1;
+#moon {
+    position: fixed;
+    right: 70px;
+    top: 55px;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff, #fff5c2, #ffd45c);
+    box-shadow: 0 0 60px #fff, 0 0 120px #ffe17b;
+    animation: moonGlow 5s infinite alternate;
+    z-index: -3;
 }
 
-100%{
-opacity:.35;
+@keyframes moonGlow {
+    from { transform: scale(1); }
+    to { transform: scale(1.08); }
 }
 
+.shooting-star {
+    position: fixed;
+    top: 10%;
+    left: 80%;
+    width: 120px;
+    height: 2px;
+    background: linear-gradient(90deg, #fff, transparent);
+    transform: rotate(-35deg);
+    opacity: 0;
+    z-index: -2;
+    pointer-events: none;
+    animation: shoot 7s infinite ease-in;
+}
+
+.shooting-star.delay-1 {
+    top: 25%;
+    left: 95%;
+    animation-delay: 2.5s;
+}
+
+.shooting-star.delay-2 {
+    top: 5%;
+    left: 55%;
+    animation-delay: 5s;
+}
+
+@keyframes shoot {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) rotate(-35deg);
+    }
+    5% {
+        opacity: 1;
+    }
+    20% {
+        opacity: 0;
+        transform: translate(-650px, 450px) rotate(-35deg);
+    }
+    100% {
+        opacity: 0;
+    }
 }
 
 /*==========================
-Moon
+Loading Screen
 ==========================*/
 
-#moon{
-
-position:fixed;
-
-right:80px;
-
-top:60px;
-
-width:170px;
-
-height:170px;
-
-border-radius:50%;
-
-background:
-radial-gradient(circle,#fff,#fff5c2,#ffd45c);
-
-box-shadow:
-0 0 60px #fff,
-0 0 120px #ffe17b;
-
-animation:moonGlow 5s infinite alternate;
-
-z-index:-3;
-
+#loadingScreen {
+    position: fixed;
+    inset: 0;
+    background: #050816;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 9999;
+    transition: opacity 0.8s ease;
 }
 
-@keyframes moonGlow{
-
-from{
-
-transform:scale(1);
-
+.loaderHeart {
+    font-size: 90px;
+    animation: heartBeat 1s infinite;
 }
 
-to{
-
-transform:scale(1.08);
-
+#loadingScreen h1 {
+    margin-top: 20px;
+    font-weight: 300;
+    letter-spacing: 3px;
+    text-align: center;
+    padding: 0 20px;
 }
 
+@keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
 }
 
 /*==========================
-Loading
+Buttons
 ==========================*/
 
-#loadingScreen{
-
-position:fixed;
-
-inset:0;
-
-background:#050816;
-
-display:flex;
-
-justify-content:center;
-
-align-items:center;
-
-flex-direction:column;
-
-z-index:9999;
-
-transition:1s;
-
+.btn-primary,
+.btn-secondary {
+    margin-top: 30px;
+    padding: 15px 36px;
+    font-size: 18px;
+    font-family: 'Poppins', sans-serif;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
 }
 
-.loaderHeart{
-
-font-size:90px;
-
-animation:heartBeat 1s infinite;
-
+.btn-primary {
+    border: none;
+    background: linear-gradient(45deg, #ff4b8b, #ff85b3);
+    color: #fff;
+    box-shadow: 0 10px 25px rgba(255, 75, 139, 0.35);
 }
 
-#loadingScreen h1{
-
-margin-top:20px;
-
-font-weight:300;
-
-letter-spacing:3px;
-
+.btn-primary:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 35px rgba(255, 105, 180, 0.65);
 }
 
-@keyframes heartBeat{
-
-0%,100%{
-
-transform:scale(1);
-
+.btn-secondary {
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    backdrop-filter: blur(10px);
 }
 
-50%{
-
-transform:scale(1.2);
-
-}
-
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.2);
 }
 
 /*==========================
-Intro
+1. Intro Section
 ==========================*/
 
-#intro{
-
-height:100vh;
-
-display:flex;
-
-justify-content:center;
-
-align-items:center;
-
-position:relative;
-
-text-align:center;
-
-overflow:hidden;
-
+#intro {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    text-align: center;
+    overflow: hidden;
 }
 
-.overlay{
-
-position:absolute;
-
-inset:0;
-
-background:rgba(0,0,0,.35);
-
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.3);
 }
 
-.introContent{
-
-position:relative;
-
-z-index:5;
-
+.introContent {
+    position: relative;
+    z-index: 5;
+    padding: 0 20px;
 }
 
-.introContent h1{
-
-font-family:'Great Vibes',cursive;
-
-font-size:90px;
-
-color:#ffd54d;
-
-text-shadow:0 0 25px gold;
-
-margin-bottom:20px;
-
+.introContent h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 88px;
+    color: #ffd54d;
+    text-shadow: 0 0 25px rgba(255, 213, 77, 0.7);
+    margin-bottom: 15px;
 }
 
-.introContent h2{
-
-font-size:42px;
-
-font-weight:300;
-
-margin-bottom:20px;
-
+.introContent h2 {
+    font-size: 40px;
+    font-weight: 300;
+    margin-bottom: 20px;
 }
 
-.introContent p{
-
-display:inline-block;
-
-padding:18px 45px;
-
-border-radius:50px;
-
-background:rgba(255,255,255,.15);
-
-backdrop-filter:blur(15px);
-
-font-size:22px;
-
-margin-bottom:30px;
-
+.introContent p {
+    display: inline-block;
+    padding: 15px 40px;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 20px;
+    margin-bottom: 25px;
 }
 
-#heartButton{
-
-font-size:120px;
-
-cursor:pointer;
-
-animation:heartPulse 1.2s infinite;
-
-user-select:none;
-
+#heartButton {
+    font-size: 115px;
+    cursor: pointer;
+    animation: heartPulse 1.2s infinite;
+    user-select: none;
+    transition: transform 0.2s;
 }
 
-@keyframes heartPulse{
-
-0%,100%{
-
-transform:scale(1);
-
+#heartButton:hover {
+    transform: scale(1.15);
 }
 
-50%{
-
-transform:scale(1.2);
-
+@keyframes heartPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.18); }
 }
 
-}
-
-.introContent small{
-
-display:block;
-
-margin-top:15px;
-
-font-size:22px;
-
-letter-spacing:2px;
-
-opacity:.9;
-
+.introContent small {
+    display: block;
+    margin-top: 12px;
+    font-size: 20px;
+    letter-spacing: 2px;
+    opacity: 0.9;
 }
 
 /*==========================
-Proposal Scene
+2. Proposal Scene & Fireflies
 ==========================*/
 
-#proposalScene{
-
-height:100vh;
-
-display:flex;
-
-justify-content:center;
-
-align-items:center;
-
-flex-direction:column;
-
-position:relative;
-
-overflow:hidden;
-
+#proposalScene {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    padding: 40px 20px;
 }
 
-#ground{
-
-position:absolute;
-
-bottom:0;
-
-width:100%;
-
-height:160px;
-
-background:linear-gradient(#16331c,#09160b);
-
+#ground {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 150px;
+    background: linear-gradient(#16331c, #09160b);
+    border-top: 1px solid rgba(120, 255, 150, 0.15);
 }
 
-#boy{
-
-font-size:140px;
-
-position:absolute;
-
-left:-250px;
-
-bottom:140px;
-
-transition:6s linear;
-
+#fireflies {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
 }
 
-#speech{
+.firefly {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #ffe875;
+    box-shadow: 0 0 12px #ffd54d, 0 0 24px #ffae00;
+    animation: floatFirefly 6s infinite ease-in-out alternate;
+}
 
-display:none;
+@keyframes floatFirefly {
+    0% {
+        transform: translate(0, 0) scale(0.8);
+        opacity: 0.3;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        transform: translate(35px, -45px) scale(1.2);
+        opacity: 0.4;
+    }
+}
 
-position:absolute;
+#speech {
+    display: none;
+    position: relative;
+    z-index: 5;
+    padding: 40px 45px;
+    background: rgba(255, 255, 255, 0.11);
+    backdrop-filter: blur(20px);
+    border-radius: 35px;
+    font-size: 24px;
+    text-align: center;
+    line-height: 1.7;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    animation: fadeIn 1.2s ease forwards;
+    max-width: 660px;
+    width: 100%;
+}
 
-top:120px;
+.speechIcon {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
 
-left:50%;
+.proposalButtons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
 
-transform:translateX(-50%);
-
-padding:30px 50px;
-
-background:rgba(255,255,255,.12);
-
-backdrop-filter:blur(20px);
-
-border-radius:35px;
-
-font-size:34px;
-
-text-align:center;
-
-line-height:1.7;
-
-border:1px solid rgba(255,255,255,.25);
-
-box-shadow:
-
-0 20px 50px rgba(0,0,0,.45);
-
-animation:fadeIn 2s;
-
-max-width:700px;
-
+#noBtn {
+    position: relative;
 }
 
 /*==========================
-Glass Card
+3. Wax-Seal Envelope & Letter
 ==========================*/
 
-.glassCard{
-
-width:88%;
-
-max-width:900px;
-
-margin:100px auto;
-
-padding:60px;
-
-background:rgba(255,255,255,.10);
-
-backdrop-filter:blur(20px);
-
-border-radius:30px;
-
-border:1px solid rgba(255,255,255,.25);
-
-box-shadow:0 20px 50px rgba(0,0,0,.45);
-
-text-align:center;
-
+#wishSection {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
 }
 
-.glassCard h1{
-
-font-family:'Great Vibes',cursive;
-
-font-size:72px;
-
-color:#ffd54d;
-
-margin-bottom:20px;
-
+.envelope-box {
+    width: 340px;
+    height: 230px;
+    background: linear-gradient(135deg, #2b193d, #181028);
+    border: 2px solid rgba(255, 213, 77, 0.5);
+    border-radius: 20px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+    overflow: hidden;
+    transition: transform 0.5s, opacity 0.5s;
 }
 
-.glassCard h2{
-
-font-size:38px;
-
-margin-bottom:30px;
-
-color:#ffbfd8;
-
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 115px;
+    background: linear-gradient(180deg, rgba(255, 213, 77, 0.18), transparent);
+    clip-path: polygon(0 0, 50% 100%, 100% 0);
+    border-bottom: 1px solid rgba(255, 213, 77, 0.3);
 }
 
-.glassCard p{
+.wax-seal {
+    width: 82px;
+    height: 82px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #ff4b6e, #9e0b28);
+    border: 3px solid #ffd54d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 16px;
+    color: #ffd54d;
+    cursor: pointer;
+    z-index: 3;
+    box-shadow: 0 0 25px rgba(255, 75, 110, 0.7);
+    animation: heartPulse 1.8s infinite;
+}
 
-font-size:22px;
+.envelope-hint {
+    margin-top: 22px;
+    font-size: 14px;
+    color: #ffbfd8;
+    letter-spacing: 1px;
+}
 
-line-height:2;
+.hidden {
+    display: none !important;
+}
 
-white-space:pre-line;
+.glassCard {
+    width: 92%;
+    max-width: 860px;
+    padding: 55px 50px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    text-align: center;
+    animation: fadeIn 1s ease forwards;
+}
 
+.glassCard h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 68px;
+    color: #ffd54d;
+    margin-bottom: 10px;
+}
+
+.glassCard h2 {
+    font-size: 32px;
+    margin-bottom: 30px;
+    color: #ffbfd8;
+    font-weight: 400;
+}
+
+.glassCard p {
+    font-size: 20px;
+    line-height: 1.9;
+    white-space: pre-line;
+    text-align: left;
+    min-height: 280px;
+}
+
+.cursor {
+    display: inline-block;
+    width: 2px;
+    height: 22px;
+    background: #ffd54d;
+    margin-left: 3px;
+    animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
 }
 
 /*==========================
-Button
+4. 3D Flip Memory Cards
 ==========================*/
 
-button{
-
-margin-top:40px;
-
-padding:18px 45px;
-
-font-size:20px;
-
-border:none;
-
-border-radius:50px;
-
-cursor:pointer;
-
-background:linear-gradient(45deg,#ff4b8b,#ff85b3);
-
-color:#fff;
-
-transition:.4s;
-
+#memoriesSection {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 20px;
+    text-align: center;
 }
 
-button:hover{
+#memoriesSection h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 68px;
+    color: #ffd54d;
+    margin-bottom: 10px;
+}
 
-transform:translateY(-5px);
+.section-subtitle {
+    font-size: 18px;
+    color: #ffbfd8;
+    margin-bottom: 45px;
+}
 
-box-shadow:0 15px 40px hotpink;
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 960px;
+    width: 100%;
+}
 
+.flip-card {
+    background: transparent;
+    height: 220px;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+    transform-style: preserve-3d;
+}
+
+.flip-card.flipped .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+    position: absolute;
+    inset: 0;
+    border-radius: 24px;
+    backface-visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    border: 1px solid rgba(255, 213, 77, 0.35);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+
+.flip-card-front {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(15px);
+}
+
+.year-badge {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    padding: 4px 14px;
+    border-radius: 20px;
+    background: rgba(255, 213, 77, 0.18);
+    color: #ffd54d;
+    margin-bottom: 10px;
+}
+
+.flip-card-front h3 {
+    font-size: 34px;
+    color: #fff;
+    margin-bottom: 6px;
+}
+
+.flip-card-front small {
+    color: #ffbfd8;
+    font-size: 14px;
+}
+
+.flip-card-back {
+    background: linear-gradient(135deg, rgba(255, 75, 139, 0.28), rgba(40, 61, 115, 0.65));
+    backdrop-filter: blur(18px);
+    transform: rotateY(180deg);
+    font-size: 16px;
+    line-height: 1.6;
 }
 
 /*==========================
-Counter & Ending
+5. Frosted-Glass Live Counter
 ==========================*/
 
 #counter,
-#ending{
+#ending {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 60px 20px;
+}
 
-min-height:100vh;
-
-display:flex;
-
-justify-content:center;
-
-align-items:center;
-
-flex-direction:column;
-
-text-align:center;
-
-padding:60px;
-
+.celebration-banner {
+    display: none;
+    padding: 12px 30px;
+    margin-bottom: 20px;
+    border-radius: 50px;
+    background: linear-gradient(45deg, #ffd54d, #ff85b3);
+    color: #050816;
+    font-weight: 700;
+    font-size: 18px;
+    box-shadow: 0 0 30px rgba(255, 213, 77, 0.7);
+    animation: heartPulse 1.5s infinite;
 }
 
 #counter h1,
-#ending h1{
-
-font-family:'Great Vibes',cursive;
-
-font-size:70px;
-
-color:#ffd54d;
-
-margin-bottom:25px;
-
+#ending h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 68px;
+    color: #ffd54d;
+    margin-bottom: 15px;
 }
 
-#timeTogether{
-
-font-size:28px;
-
-line-height:2.2;
-
-margin-top:30px;
-
+#counter h2,
+#ending h2 {
+    font-size: 32px;
+    font-weight: 400;
+    margin-bottom: 30px;
 }
 
-@keyframes fadeIn{
-
-from{
-
-opacity:0;
-
-transform:translateY(40px);
-
+.counter-grid {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin: 15px 0 25px;
 }
 
-to{
-
-opacity:1;
-
-transform:translateY(0);
-
+.time-box {
+    width: 125px;
+    padding: 22px 15px;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 213, 77, 0.4);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
+.time-box span {
+    font-size: 38px;
+    font-weight: 700;
+    color: #ffd54d;
+    line-height: 1.2;
 }
 
-#boy{
-
-left:-250px;
-
-transition:left 6s linear;
-
+.time-box label {
+    margin-top: 6px;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #ffbfd8;
 }
 
-#speech{
+/*==========================
+6. Ending
+==========================*/
 
-display:none;
-
-animation:fadeIn 2s;
-
+#ending h3 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 58px;
+    color: #ffbfd8;
+    margin: 15px 0;
 }
 
-
-#boy{
-    position:absolute;
-    left:60px;          /* Keep him on the left */
-    bottom:90px;        /* On the ground */
-    width:120px;
-    height:220px;
-    z-index:2;
+#ending h4 {
+    font-size: 22px;
+    font-weight: 300;
+    letter-spacing: 3px;
 }
 
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/*==========================
+Mobile Responsive
+==========================*/
+
+@media (max-width: 768px) {
+    #moon {
+        width: 100px;
+        height: 100px;
+        right: 25px;
+        top: 25px;
+    }
+    .introContent h1 { font-size: 56px; }
+    .introContent h2 { font-size: 26px; }
+    .introContent p { font-size: 16px; padding: 12px 25px; }
+    #speech { font-size: 19px; padding: 30px 22px; }
+    .glassCard { padding: 35px 22px; }
+    .glassCard h1 { font-size: 50px; }
+    .glassCard p { font-size: 17px; }
+    .cards-grid { grid-template-columns: 1fr; }
+    .time-box { width: 95px; padding: 16px 10px; }
+    .time-box span { font-size: 28px; }
+}
