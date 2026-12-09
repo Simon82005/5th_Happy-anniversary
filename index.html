@@ -1,273 +1,199 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Simon ❤️ Nabina | Happy 6th Anniversary</title>
-
-<link rel="stylesheet" href="style.css">
-
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simon ❤️ Nabina | Happy 6th Anniversary</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
-
 <body>
 
 <audio id="bgMusic" loop>
-    <source src="music/romantic.mp3" type="audio/mpeg">
+    <source src="romantic.mp3" type="audio/mpeg">
 </audio>
 
-<!-- Loading -->
+<!-- Floating Music Control -->
+<button id="musicToggle" aria-label="Toggle Music">🎵 Play Music</button>
 
+<!-- Loading Screen -->
 <div id="loadingScreen">
-
     <div class="loaderHeart">❤️</div>
-
     <h1>Loading Your Surprise...</h1>
-
 </div>
 
-<!-- INTRO -->
-
-<section id="intro">
-
+<!-- Night Sky Background Elements -->
 <div id="moon"></div>
-
 <div id="stars"></div>
+<div class="shooting-star"></div>
+<div class="shooting-star delay-1"></div>
+<div class="shooting-star delay-2"></div>
 
-<div class="overlay"></div>
-
-<div class="introContent">
-
-<h1>Simon ❤️ Nabina</h1>
-
-<h2>Happy 6th Anniversary</h2>
-
-<p>
-Celebrating Six Beautiful Years Together
-</p>
-
-<div id="heartButton">
-
-❤️
-
-</div>
-
-<small>Touch the Heart To Begin</small>
-
-</div>
-
+<!-- 1. INTRO -->
+<section id="intro">
+    <div class="overlay"></div>
+    <div class="introContent">
+        <h1>Simon ❤️ Nabina</h1>
+        <h2>Happy 6th Anniversary</h2>
+        <p>Celebrating Six Beautiful Years Together</p>
+        <div id="heartButton">❤️</div>
+        <small>Touch the Heart To Begin</small>
+    </div>
 </section>
 
-<!-- Proposal Scene -->
-
+<!-- 2. INTERACTIVE PROPOSAL SCENE -->
 <section id="proposalScene">
+    <div id="fireflies"></div>
+    <div id="ground"></div>
 
-<div id="ground"></div>
-
-<div id="boy">
-
-<svg width="180" height="260" viewBox="0 0 180 260">
-
-    <!-- Head -->
-    <circle cx="70" cy="40" r="18" fill="#111"/>
-
-    <!-- Body -->
-    <line x1="70" y1="58" x2="70" y2="120"
-          stroke="#111"
-          stroke-width="10"
-          stroke-linecap="round"/>
-
-    <!-- Back Arm -->
-    <line x1="70" y1="80" x2="45" y2="110"
-          stroke="#111"
-          stroke-width="8"
-          stroke-linecap="round"/>
-
-    <!-- Front Arm Holding Rose -->
-    <line x1="70" y1="80" x2="125" y2="95"
-          stroke="#111"
-          stroke-width="8"
-          stroke-linecap="round"/>
-
-    <!-- Rose Stem -->
-    <line x1="125"
-          y1="95"
-          x2="145"
-          y2="75"
-          stroke="green"
-          stroke-width="3"/>
-
-    <!-- Rose -->
-    <circle cx="145"
-            cy="75"
-            r="8"
-            fill="red"/>
-
-    <!-- Standing Leg -->
-    <line x1="70"
-          y1="120"
-          x2="90"
-          y2="190"
-          stroke="#111"
-          stroke-width="9"
-          stroke-linecap="round"/>
-
-    <!-- Kneeling Leg -->
-    <line x1="70"
-          y1="120"
-          x2="40"
-          y2="170"
-          stroke="#111"
-          stroke-width="9"
-          stroke-linecap="round"/>
-
-    <line x1="40"
-          y1="170"
-          x2="75"
-          y2="190"
-          stroke="#111"
-          stroke-width="9"
-          stroke-linecap="round"/>
-
-</svg>
-
-</div>
-
-<div id="speech">
-
-❤️
-
-<br><br>
-
-Nabina...
-
-<br><br>
-
-Every day with you has been
-
-the most beautiful chapter
-
-of my life.
-
-<br><br>
-
-Will you stay by my side...
-
-Forever?
-
-🌹
-
-</div>
-
+    <div id="speech">
+        <div class="speechIcon">🌹</div>
+        <p>
+            Nabina...<br><br>
+            Every day with you has been the most beautiful chapter of my life.<br><br>
+            <strong>Will you stay by my side... Forever?</strong>
+        </p>
+        <div class="proposalButtons">
+            <button id="yesBtn" class="btn-primary">Yes, Forever! ❤️</button>
+            <button id="noBtn" class="btn-secondary">Let me think... 🙈</button>
+        </div>
+    </div>
 </section>
 
-<!-- Wish -->
-
+<!-- 3. ENVELOPE & TYPEWRITER LOVE LETTER -->
 <section id="wishSection">
+    <div id="envelopeWrapper" class="envelope-box">
+        <div class="envelope-flap"></div>
+        <div class="wax-seal" id="openEnvelopeBtn">
+            <span>S ❤️ N</span>
+        </div>
+        <p class="envelope-hint">Tap the Wax Seal to Open Your Letter</p>
+    </div>
 
-<div class="glassCard">
+    <div class="glassCard hidden" id="letterCard">
+        <h1>Happy 6th Anniversary</h1>
+        <h2>My Beautiful Love ❤️</h2>
 
-<h1>
+        <p id="typewriter"></p>
 
-Happy 6th Anniversary
-
-</h1>
-
-<h2>
-
-My Beautiful Love ❤️
-
-</h2>
-
-<p id="typewriter">
-
-Dear Nabina,
-
-Five years ago, our journey began, and little did I know that meeting you would become the greatest blessing of my life.
-
-Thank you for every smile, every laugh, every hug, every late-night conversation, and every beautiful memory we've created together.
-
-You have made my life brighter in ways words can never truly describe.
-
-No matter what tomorrow brings...
-
-I will always choose you.
-
-Happy Anniversary, my love.
-
-Forever Yours,
-
-Simon ❤️
-
-</p>
-
-<button id="galleryBtn">
-
-Forever Begins Again ❤️
-
-</button>
-
-</div>
-
+        <button id="toMemoriesBtn" class="btn-primary">Our 6 Years Together ✨</button>
+    </div>
 </section>
 
-<!-- Counter -->
+<!-- 4. 6 YEARS, 6 REASONS 3D FLIP CARDS -->
+<section id="memoriesSection">
+    <h1>Six Years, Six Chapters</h1>
+    <p class="section-subtitle">Tap each year to flip the card ❤️</p>
 
+    <div class="cards-grid">
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <span class="year-badge">Year 1</span>
+                    <h3>2020</h3>
+                    <small>Where It All Began</small>
+                </div>
+                <div class="flip-card-back">
+                    <p>December 10 — the day my favorite story started. Meeting you changed my whole world. ❤️</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <span class="year-badge">Year 2</span>
+                    <h3>2021</h3>
+                    <small>Growing Closer</small>
+                </div>
+                <div class="flip-card-back">
+                    <p>Every late-night talk and shared laugh made me realize how lucky I am to call you mine. ✨</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <span class="year-badge">Year 3</span>
+                    <h3>2022</h3>
+                    <small>My Safe Place</small>
+                </div>
+                <div class="flip-card-back">
+                    <p>Through every high and low, your smile became my favorite comfort and strength. 🌸</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <span class="year-badge">Year 4</span>
+                    <h3>2023</h3>
+                    <small>Unforgettable Moments</small>
+                </div>
+                <div class="flip-card-back">
+                    <p>Another year of inside jokes, warm hugs, and falling deeper in love with you every day. 💫</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <span class="year-badge">Year 5</span>
+                    <h3>2024 – 2025</h3>
+                    <small>Building Dreams</small>
+                </div>
+                <div class="flip-card-back">
+                    <p>Hand in hand, dreaming bigger together and cheering each other on through every step. 🌟</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <span class="year-badge">Year 6</span>
+                    <h3>2026</h3>
+                    <small>Forever Ahead</small>
+                </div>
+                <div class="flip-card-back">
+                    <p>Six years down, a lifetime to go. I would choose you in every single lifetime, Nabina. 💍❤️</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button id="toCounterBtn" class="btn-primary">See Every Second Together ⏳</button>
+</section>
+
+<!-- 5. FROSTED-GLASS LIVE COUNTER -->
 <section id="counter">
+    <div id="anniversaryBanner" class="celebration-banner"></div>
+    <h1>Together Since</h1>
+    <h2>December 10, 2020</h2>
 
-<h1>
+    <div class="counter-grid" id="timeTogether">
+        <div class="time-box"><span id="years">6</span><label>Years</label></div>
+        <div class="time-box"><span id="days">0</span><label>Days</label></div>
+        <div class="time-box"><span id="hours">0</span><label>Hours</label></div>
+        <div class="time-box"><span id="minutes">0</span><label>Minutes</label></div>
+        <div class="time-box"><span id="seconds">0</span><label>Seconds</label></div>
+    </div>
 
-Together Since
-
-</h1>
-
-<h2>
-
-December 10
-
-</h2>
-
-<div id="timeTogether"></div>
-
+    <button id="toEndingBtn" class="btn-primary">One Last Note ❤️ </button>
 </section>
 
-<!-- Ending -->
-
+<!-- 6. ENDING -->
 <section id="ending">
-
-<h1>
-
-Every Love Story Is Beautiful...
-
-</h1>
-
-<h2>
-
-But Ours Is My Favorite ❤️
-
-</h2>
-
-<h3>
-
-Simon ❤️ Nabina
-
-</h3>
-
-<h4>
-
-Forever & Always
-
-</h4>
-
+    <h1>Every Love Story Is Beautiful...</h1>
+    <h2>But Ours Is My Favorite ❤️</h2>
+    <h3>Simon ❤️ Nabina</h3>
+    <h4>Forever & Always</h4>
+    <button id="replayBtn" class="btn-secondary">Replay Surprise 🔄</button>
 </section>
-
-<div id="heartsContainer"></div>
 
 <script src="script.js"></script>
-
 </body>
-
 </html>
